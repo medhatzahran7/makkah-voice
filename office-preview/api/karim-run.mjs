@@ -24,7 +24,7 @@ const KARIM_SYSTEM_PROMPT = [
   "- النتيجة ملخص قصير فقط (5 سطور كحد أقصى) إلا لو طلبت المهمة غير ذلك.",
 ].join("\n");
 
-const GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite"];
+const GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.5-flash"];
 
 function nowIso() {
   return new Date().toISOString();
@@ -127,7 +127,7 @@ async function callLLM(env, systemPrompt, userPrompt) {
       const r = await callGemini(model, env.GEMINI_API_KEY, systemPrompt + "\n\n" + userPrompt);
       if (r.ok) return { provider: "gemini/" + model, text: r.text };
       attempts.push("gemini/" + model + ": " + (r.status || "") + " " + (r.error || ""));
-      if (r.status !== 429 && r.status !== 0 && r.status < 500) break; // خطأ إعدادات: لا فائدة من تجربة الموديل الثاني
+      if (r.status !== 429 && r.status !== 404 && r.status !== 0 && r.status < 500) break; // خطأ إعدادات: لا فائدة من تجربة الموديل الثاني — أما 404 فيعني الموديل غير متاح، جرّب التالي
     }
   } else {
     attempts.push("gemini: no GEMINI_API_KEY");
