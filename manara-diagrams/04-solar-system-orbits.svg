@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" xml:lang="ar">
+<defs><radialGradient id="sunGrad" cx="42%" cy="42%" r="65%"><stop offset="0%" stop-color="#fff8c4"/><stop offset="45%" stop-color="#ffd23f"/><stop offset="100%" stop-color="#ff9d00"/></radialGradient><clipPath id="jupClip"><circle cx="0" cy="0" r="26"/></clipPath></defs>
+<rect x="0" y="0" width="1200" height="900" fill="#fdfcf8"/>
+<rect x="8" y="8" width="1184" height="884" rx="14" fill="none" stroke="#e7e2d6" stroke-width="1.5"/>
+<ellipse cx="590.40" cy="450" rx="46.66" ry="45.67" fill="none" stroke="#9fb0c3" stroke-width="1.5" opacity="0.9" transform="rotate(-77.46 600 450)"/>
+<ellipse cx="599.57" cy="450" rx="63.79" ry="63.79" fill="none" stroke="#9fb0c3" stroke-width="1.5" opacity="0.9" transform="rotate(-131.60 600 450)"/>
+<ellipse cx="598.75" cy="450" rx="75.00" ry="74.99" fill="none" stroke="#9fb0c3" stroke-width="1.5" opacity="0.9" transform="rotate(-102.94 600 450)"/>
+<ellipse cx="591.35" cy="450" rx="92.58" ry="92.17" fill="none" stroke="#9fb0c3" stroke-width="1.5" opacity="0.9" transform="rotate(-336.06 600 450)"/>
+<ellipse cx="591.72" cy="450" rx="171.07" ry="170.87" fill="none" stroke="#9fb0c3" stroke-width="1.5" opacity="0.9" transform="rotate(-14.73 600 450)"/>
+<ellipse cx="587.52" cy="450" rx="231.61" ry="231.28" fill="none" stroke="#9fb0c3" stroke-width="1.5" opacity="0.9" transform="rotate(-92.60 600 450)"/>
+<ellipse cx="584.47" cy="450" rx="328.54" ry="328.17" fill="none" stroke="#9fb0c3" stroke-width="1.5" opacity="0.9" transform="rotate(-170.95 600 450)"/>
+<ellipse cx="596.47" cy="450" rx="411.27" ry="411.26" fill="none" stroke="#9fb0c3" stroke-width="1.5" opacity="0.9" transform="rotate(-44.96 600 450)"/>
+<rect x="9" y="9" width="1182" height="100" fill="#fdfcf8"/>
+<text x="600" y="48" text-anchor="middle" font-family="'Noto Sans Arabic',sans-serif" font-size="34" font-weight="bold" fill="#1f2937" paint-order="stroke" stroke="#fdfcf8" stroke-width="6" stroke-linejoin="round">النظام الشمسي</text>
+<text x="600" y="80" text-anchor="middle" font-family="'Noto Sans Arabic',sans-serif" font-size="19" fill="#475569" paint-order="stroke" stroke="#fdfcf8" stroke-width="6" stroke-linejoin="round">الكواكب الثمانية في مداراتها الإهليلجية حول الشمس</text>
+<circle cx="600" cy="450" r="42" fill="#ffd23f" opacity="0.25"/>
+<circle cx="600" cy="450" r="30" fill="url(#sunGrad)" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="552" y="457" text-anchor="end" font-family="'Noto Sans Arabic',sans-serif" font-size="20" font-weight="bold" fill="#92400e" paint-order="stroke" stroke="#fdfcf8" stroke-width="5" stroke-linejoin="round">الشمس</text>
+<circle cx="555.0" cy="424.0" r="7.0" fill="#9c8e82" stroke="#00000022" stroke-width="1"/>
+<circle cx="540.4" cy="471.7" r="11.0" fill="#e8c97e" stroke="#00000022" stroke-width="1"/>
+<circle cx="574.8" cy="519.3" r="12.0" fill="#1f7ae0" stroke="#00000022" stroke-width="1"/>
+<circle cx="570.8" cy="515.3" r="4.5" fill="#7db8f5" opacity="0.65"/>
+<circle cx="578.8" cy="522.3" r="3" fill="#5aa469" opacity="0.55"/>
+<circle cx="631.6" cy="536.8" r="9.0" fill="#c1552f" stroke="#00000022" stroke-width="1"/>
+<circle cx="741.2" cy="531.5" r="26.0" fill="#d8a878" stroke="#00000022" stroke-width="1"/>
+<g clip-path="url(#jupClip)" transform="translate(741.2 531.5)"><rect x="-26" y="-6" width="52" height="4" fill="#b98a5e" opacity="0.7"/><rect x="-26" y="5" width="52" height="3.5" fill="#b98a5e" opacity="0.55"/></g>
+<ellipse cx="814.7" cy="349.9" rx="34" ry="11" fill="none" stroke="#c9a86a" stroke-width="4.5" transform="rotate(-18 814.7 349.9)"/>
+<circle cx="814.7" cy="349.9" r="22.0" fill="#e3c98f" stroke="#00000022" stroke-width="1"/>
+<circle cx="374.5" cy="224.5" r="16.0" fill="#8fd6d8" stroke="#00000022" stroke-width="1"/>
+<circle cx="994.3" cy="555.7" r="15.5" fill="#2f5fd0" stroke="#00000022" stroke-width="1"/>
+<text x="533.4" y="418.5" text-anchor="middle" font-family="'Noto Sans Arabic',sans-serif" font-size="20" font-weight="normal" fill="#1f2937" paint-order="stroke" stroke="#fdfcf8" stroke-width="5" stroke-linejoin="round">عطارد</text>
+<text x="513.2" y="488.6" text-anchor="middle" font-family="'Noto Sans Arabic',sans-serif" font-size="20" font-weight="normal" fill="#1f2937" paint-order="stroke" stroke="#fdfcf8" stroke-width="5" stroke-linejoin="round">الزهرة</text>
+<text x="564.5" y="554.5" text-anchor="middle" font-family="'Noto Sans Arabic',sans-serif" font-size="20" font-weight="bold" fill="#1f2937" paint-order="stroke" stroke="#fdfcf8" stroke-width="5" stroke-linejoin="round">الأرض</text>
+<text x="640.8" y="569.2" text-anchor="middle" font-family="'Noto Sans Arabic',sans-serif" font-size="20" font-weight="normal" fill="#1f2937" paint-order="stroke" stroke="#fdfcf8" stroke-width="5" stroke-linejoin="round">المريخ</text>
+<text x="779.3" y="560.5" text-anchor="middle" font-family="'Noto Sans Arabic',sans-serif" font-size="20" font-weight="normal" fill="#1f2937" paint-order="stroke" stroke="#fdfcf8" stroke-width="5" stroke-linejoin="round">المشتري</text>
+<text x="850.9" y="340.0" text-anchor="middle" font-family="'Noto Sans Arabic',sans-serif" font-size="20" font-weight="normal" fill="#1f2937" paint-order="stroke" stroke="#fdfcf8" stroke-width="5" stroke-linejoin="round">زحل</text>
+<text x="350.4" y="207.4" text-anchor="middle" font-family="'Noto Sans Arabic',sans-serif" font-size="20" font-weight="normal" fill="#1f2937" paint-order="stroke" stroke="#fdfcf8" stroke-width="5" stroke-linejoin="round">أورانوس</text>
+<text x="1026.7" y="571.3" text-anchor="middle" font-family="'Noto Sans Arabic',sans-serif" font-size="20" font-weight="normal" fill="#1f2937" paint-order="stroke" stroke="#fdfcf8" stroke-width="5" stroke-linejoin="round">نبتون</text>
+<rect x="9" y="838" width="1182" height="52" fill="#fdfcf8"/>
+<text x="600" y="856" text-anchor="middle" font-family="'Noto Sans Arabic',sans-serif" font-size="13.5" fill="#64748b" paint-order="stroke" stroke="#fdfcf8" stroke-width="4" stroke-linejoin="round">البيانات المدارية: NASA/JPL — Keplerian Elements، الجدول 1 (J2000) • أشكال المدارات مطابقة للشذوذ المداري الحقيقي</text>
+<text x="600" y="878" text-anchor="middle" font-family="'Noto Sans Arabic',sans-serif" font-size="13.5" fill="#64748b" paint-order="stroke" stroke="#fdfcf8" stroke-width="4" stroke-linejoin="round">المسافات مضغوطة للتوضيح (جذر تربيعي) وأحجام الكواكب توضيحية</text>
+</svg>
