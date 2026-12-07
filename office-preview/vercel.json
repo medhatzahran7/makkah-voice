@@ -1,0 +1,112 @@
+{
+  "rewrites": [
+    {
+      "source": "/models/hesham-animated.glb",
+      "destination": "https://muse.ai/files/1344602695414175/1185882360504464/q1ljcqdldtarsurmlle9qz5a/hesham-animated.glb"
+    },
+    {
+      "source": "/models/karim-mpfb-v3.glb",
+      "destination": "https://muse.ai/files/1344602695414175/4681032495449743/n34l83ufjip41ue9nyqlzem0/karim-mpfb-v3.glb"
+    },
+    {
+      "source": "/models/laila-animated.glb",
+      "destination": "https://muse.ai/files/1344602695414175/1036548276184106/s0bd63tssoe6neuy4szmdo7c/laila-animated.glb"
+    },
+    {
+      "source": "/models/legal-animated.glb",
+      "destination": "https://muse.ai/files/1344602695414175/1512299197419936/vw53asshzraurfvdwi0qeoyg/legal-animated.glb"
+    },
+    {
+      "source": "/models/maryam-animated.glb",
+      "destination": "https://muse.ai/files/1344602695414175/1681195233714220/u3sqbpt6awfdegq9y1a11ldy/maryam-animated.glb"
+    },
+    {
+      "source": "/models/mona-animated.glb",
+      "destination": "https://muse.ai/files/1344602695414175/1647788823509466/fxd86fmhksk4fanngwwsqyqt/mona-animated.glb"
+    },
+    {
+      "source": "/models/nour-animated.glb",
+      "destination": "https://muse.ai/files/1344602695414175/1190884643284627/amrrefkdgcnpdpw6elt0ljht/nour-animated.glb"
+    },
+    {
+      "source": "/models/omar-animated.glb",
+      "destination": "https://muse.ai/files/1344602695414175/2228819034684797/y7sa3z67o2t8t8fgm5q717pr/omar-animated.glb"
+    },
+    {
+      "source": "/models/salma-animated.glb",
+      "destination": "https://muse.ai/files/1344602695414175/1768833718108076/u0ilymaf347axsjtujt8bv43/salma-animated.glb"
+    },
+    {
+      "source": "/models/sami-animated.glb",
+      "destination": "https://muse.ai/files/1344602695414175/1170822505347657/ml0ehrtum6193u17es2z7fcn/sami-animated.glb"
+    },
+    {
+      "source": "/models/sara-animated.glb",
+      "destination": "https://muse.ai/files/1344602695414175/2050482918839657/ugcwrz4fmvknry7562oqfqmo/sara-animated.glb"
+    },
+    {
+      "source": "/models/tariq-animated.glb",
+      "destination": "https://muse.ai/files/1344602695414175/1160142949712762/ok4nrgnj7o1b7y5f3f13txyf/tariq-animated.glb"
+    },
+    {
+      "source": "/models/yousef-animated.glb",
+      "destination": "https://muse.ai/files/1344602695414175/1527093392620377/q28d3z8wlhhgzvvwwyn9427i/yousef-animated.glb"
+    },
+    {
+      "source": "/avatars/hesham-pixar.png",
+      "destination": "https://muse.ai/files/1344602695414175/1102032222865791/6xctubwl05w0x5woofmy78y1/hesham-pixar.png"
+    },
+    {
+      "source": "/avatars/karim-pixar.png",
+      "destination": "https://muse.ai/files/1344602695414175/1991548308486591/hoizhe0zy7gjo4pab0t5h2i2/karim-pixar.png"
+    },
+    {
+      "source": "/avatars/laila-pixar.png",
+      "destination": "https://muse.ai/files/1344602695414175/1742445690582695/76cov525kyy60dfardvz88nm/laila-pixar.png"
+    },
+    {
+      "source": "/avatars/legal-pixar.png",
+      "destination": "https://muse.ai/files/1344602695414175/1483545216442276/6qabbgr8tr8d0xutryq44yhv/legal-pixar.png"
+    },
+    {
+      "source": "/avatars/maryam-pixar.png",
+      "destination": "https://muse.ai/files/1344602695414175/1831200077821602/orw7wjknt5fcznkp6o93jv0a/maryam-pixar.png"
+    },
+    {
+      "source": "/avatars/medhat-pixar.png",
+      "destination": "https://muse.ai/files/1344602695414175/1155208957374494/17d903sfhbza1hyy3qccf4r9/medhat-pixar.png"
+    },
+    {
+      "source": "/avatars/mona-pixar.png",
+      "destination": "https://muse.ai/files/1344602695414175/1699930731760417/df162sbozkbak6zaxkcoyp9c/mona-pixar.png"
+    },
+    {
+      "source": "/avatars/nour-pixar.png",
+      "destination": "https://muse.ai/files/1344602695414175/2163926494493212/ygizmmblweq8l2eetn28q5mt/nour-pixar.png"
+    },
+    {
+      "source": "/avatars/omar-pixar.png",
+      "destination": "https://muse.ai/files/1344602695414175/4621831694760728/crv7ggl84solhif7xka6lkpp/omar-pixar.png"
+    },
+    {
+      "source": "/avatars/salma-pixar.png",
+      "destination": "https://muse.ai/files/1344602695414175/1136006709411577/c36euqg8pis86haos3pliy7w/salma-pixar.png"
+    },
+    {
+      "source": "/avatars/sami-pixar.png",
+      "destination": "https://muse.ai/files/1344602695414175/1165845099767934/8imvbbmtot8i5o1frgu5xh5h/sami-pixar.png"
+    },
+    {
+      "source": "/avatars/sara-pixar.png",
+      "destination": "https://muse.ai/files/1344602695414175/1898217118196362/9yk4usaf9jr505zhlpvi3bqg/sara-pixar.png"
+    },
+    {
+      "source": "/avatars/tariq-pixar.png",
+      "destination": "https://muse.ai/files/1344602695414175/1493205739415303/t0npxcumty76zecya4oyd9ho/tariq-pixar.png"
+    },
+    {
+      "source": "/avatars/youssef-pixar.png",
+      "destination": "https://muse.ai/files/1344602695414175/1147119077945440/qjvlnpyz0l0d05aoaaatupfa/youssef-pixar.png"
+    }
+  ]
+}

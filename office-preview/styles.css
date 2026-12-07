@@ -1,0 +1,108 @@
+/* مكتب الموظفين — مدحت زهران | واجهة عربية RTL، ثيم ذهبي داكن */
+:root{
+  --bg:#14100a; --bg2:#1d1710; --panel:#221a10; --card:#2a2113;
+  --gold:#d4a853; --gold2:#b8860b; --gold-dark:#7a5c00;
+  --ink:#f3e9d2; --muted:#c9b98d; --line:#4a3a1c;
+  --green:#3fae6a; --red:#e05c5c; --blue:#4a90d9;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;direction:rtl}
+button{font-family:inherit;cursor:pointer}
+
+/* ===== شريط المهام العلوي — منفصل تماماً عن شاشة الموظفين ===== */
+#taskbar{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:#0d0a06;border-bottom:3px solid var(--blue);
+  padding:10px 16px;
+}
+#taskbar .tb-title{line-height:1.25}
+#taskbar .tb-title .owner{font-size:19px;font-weight:800;color:var(--gold)}
+#taskbar .tb-title .sub{font-size:13px;color:var(--muted)}
+#taskbar .tb-counters{display:flex;gap:8px;margin-inline-start:auto}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:14px;white-space:nowrap}
+.chip b{color:var(--gold)}
+#taskbar .tb-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:linear-gradient(180deg,#d4a853,#b8860b);color:#1a1409;border:none;border-radius:10px;padding:9px 14px;font-weight:700;font-size:14px}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.danger{background:#5a1f1f;color:#ffd9d9;border:1px solid #8a3a3a}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* شريط الحالة والتشخيص */
+#statusbar{background:var(--bg2);border-bottom:1px solid var(--line);padding:8px 16px;font-size:14px;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
+#statusbar .ok{color:var(--green)}
+#voice-guide{background:#3a2f10;border-bottom:1px solid var(--line);padding:8px 16px;font-size:13.5px;color:#ffe9a8}
+#voice-guide summary{cursor:pointer;font-weight:700}
+
+/* ===== شاشة الموظفين ===== */
+#layout{display:flex;align-items:flex-start;gap:0}
+#office{flex:1;min-width:0;padding:16px}
+#office h2{margin:4px 0 2px;font-size:20px;color:var(--gold)}
+#office .hint{color:var(--muted);font-size:13.5px;margin:0 0 12px}
+#fallback-msg{display:none;background:#3a2f10;border:1px solid var(--gold2);border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:14px}
+#scene-msg{display:none;background:#1d2b45;border:1px solid var(--blue);border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:14px;color:#cfe0ff}
+#view-note{margin:8px 0 0;color:var(--muted)}
+#scene3d{display:none;width:100%;height:520px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0a0a0a}
+#scene3d canvas{display:block;width:100%!important;height:100%!important}
+#map2d .dept{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px;margin-bottom:14px}
+#map2d .dept h3{margin:0 0 10px;font-size:16px;color:var(--gold)}
+.desks{display:flex;flex-wrap:wrap;gap:12px}
+.desk{width:158px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center;cursor:pointer;transition:transform .12s,border-color .12s}
+.desk:hover{transform:translateY(-3px);border-color:var(--gold)}
+.desk.manager{width:220px;margin:0 auto 14px;border-color:var(--gold);background:linear-gradient(180deg,#3a2c10,#221a10)}
+.desk.manager.leader{width:300px;border:3px solid var(--gold);background:linear-gradient(180deg,#4a3510,#241a08);box-shadow:0 0 22px rgba(212,168,83,.45)}
+.desk.leader img.avatar{width:120px;height:120px;border-width:3px;box-shadow:0 0 18px rgba(212,168,83,.6)}
+.desk.leader .name{font-size:19px;color:var(--gold)}
+.desk.leader .badge{background:linear-gradient(180deg,#d4a853,#b8860b);color:#1a1409;font-weight:800;font-size:13px}
+.desk .avatar{width:74px;height:74px;margin:0 auto 6px}
+.desk img.avatar{border-radius:50%;object-fit:cover;border:2px solid var(--gold);box-shadow:0 2px 10px rgba(0,0,0,.45)}
+.desk .name{font-weight:800;font-size:15px}
+.desk .role{font-size:13px;color:var(--muted)}
+.desk .badge{display:inline-block;margin-top:6px;background:#123d22;color:#9be0b4;border-radius:12px;padding:2px 9px;font-size:12px}
+.desk .badge.cand{background:#3d3410;color:#ffe9a8}
+.manager-row{text-align:center}
+.office-section{margin-top:18px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.office-section summary{cursor:pointer;padding:12px;font-weight:800;color:var(--gold)}
+.office-section .body{padding:0 12px 12px;font-size:14px;line-height:1.9}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chain .step{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 10px}
+.chain .arrow{color:var(--gold);font-weight:800}
+table.tasks{width:100%;border-collapse:collapse;font-size:13.5px}
+table.tasks th,table.tasks td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:right}
+
+/* ===== لوحة محادثة الموظف — جانبية، لا تغطي المكتب ===== */
+#chat-panel{display:none;width:360px;flex:0 0 360px;position:sticky;top:76px;max-height:calc(100vh - 90px);overflow:auto;background:var(--panel);border-inline-start:2px solid var(--gold2);padding:14px}
+#chat-panel.open{display:block}
+#chat-panel .close{float:left}
+#chat-head .emp-name{font-size:18px;font-weight:800;color:var(--gold)}
+#chat-head .emp-meta{font-size:13.5px;color:var(--muted);line-height:1.8}
+.limit-box{background:#3d1a1a;border:1px solid #8a3a3a;border-radius:10px;padding:10px;font-size:13.5px;margin:10px 0}
+.tools-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13.5px;margin:10px 0}
+#chat-log{margin:12px 0;min-height:120px}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-bottom:8px;font-size:14.5px;line-height:1.8}
+.msg.me{background:#2c2410;border-color:var(--gold2)}
+.msg .who{font-size:12px;color:var(--gold);font-weight:700}
+#mic-denied{display:none;background:#4a1515;border:1px solid #a33;border-radius:10px;padding:10px;font-size:13.5px;line-height:1.8;margin:10px 0}
+#chat-input-row{display:flex;gap:8px}
+#chat-input{flex:1;background:#14100a;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font-family:inherit;font-size:14px}
+.chat-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.small{font-size:12.5px;color:var(--muted)}
+
+/* ===== استجابة الشاشات ===== */
+@media (max-width:900px){
+  #layout{flex-direction:column}
+  #chat-panel{width:100%;flex:1 1 auto;position:static;max-height:none;border-inline-start:none;border-top:2px solid var(--gold2)}
+  #scene3d{height:380px}
+}
+@media (max-width:500px){
+  #taskbar{padding:8px 10px;gap:8px}
+  #taskbar .tb-title .owner{font-size:16px}
+  #taskbar .tb-counters{margin-inline-start:0}
+  .chip{font-size:12.5px;padding:5px 9px}
+  .btn{padding:8px 10px;font-size:13px}
+  .desk{width:calc(50% - 6px)}
+  .desk.manager{width:100%}
+  #office{padding:10px}
+  #scene3d{height:320px}
+}
