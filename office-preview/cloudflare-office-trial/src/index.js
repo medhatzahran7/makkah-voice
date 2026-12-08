@@ -382,11 +382,20 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/api/setup") {
       try {
+        // 1) أنشئ الجدولين أولاً — قبل أي قراءة منهما: قاعدة D1 جديدة لا جداول فيها
+        // أصلاً، وأي SELECT قبل الـ CREATE يفشل بـ "no such table" (خطأ حصل فعلاً
+        // في أول نشر 2026-12-08). الـ CREATE بـ IF NOT EXISTS آمن عند إعادة الاستدعاء.
+        await env.DB.batch(SETUP_STATEMENTS.slice(0, 2).map((s) => env.DB.prepare(s)));
         const existing = await env.DB.prepare("SELECT COUNT(*) AS n FROM karim_queue").bind().first();
-        if (existing && existing.n > 0) {
-          return jsonResponse(200, { ok: true, note: "already seeded", karim_rows: existing.n });
+        const existingA = await env.DB.prepare("SELECT COUNT(*) AS n FROM agent_queue").bind().first();
+        if (existing && existing.n > 0 && existingA && existingA.n > 0) {
+          return jsonResponse(200, { ok: true, note: "already seeded", karim_rows: existing.n, agent_rows: existingA.n });
         }
-        await env.DB.batch(SETUP_STATEMENTS.map((s) => env.DB.prepare(s)));
+        // 2) أدخل الصفوف التجريبية فقط في الجداول الفاضية — بلا تكرار عند إعادة الاستدعاء.
+        const inserts = [];
+        if (!existing || existing.n === 0) inserts.push(SETUP_STATEMENTS[2]);
+        if (!existingA || existingA.n === 0) inserts.push(SETUP_STATEMENTS[3]);
+        if (inserts.length > 0) await env.DB.batch(inserts.map((s) => env.DB.prepare(s)));
         const k = await env.DB.prepare("SELECT COUNT(*) AS n FROM karim_queue").bind().first();
         const a = await env.DB.prepare("SELECT COUNT(*) AS n FROM agent_queue").bind().first();
         return jsonResponse(200, { ok: true, seeded: true, karim_rows: k.n, agent_rows: a.n });
