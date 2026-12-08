@@ -1,0 +1,26 @@
+{
+  // office-agents-trial — إعداد Cloudflare Worker + D1 + Cron Triggers
+  // لا توجد أي أسرار أو مفاتيح في هذا الملف — الأسرار تُضبط بأمر
+  // `wrangler secret put` فقط (GEMINI_API_KEY, KARIM_TRIGGER_KEY).
+  "$schema": "https://developers.cloudflare.com/workers/wrangler/configuration/",
+  "name": "office-agents-trial",
+  "main": "src/index.js",
+  "compatibility_date": "2026-01-01",
+  "observability": {
+    "enabled": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "office-agents-trial",
+      // يُستبدل بعد إنشاء قاعدة البيانات: wrangler d1 create office-agents-trial
+      // يطبع database_id — ضعه هنا مكان هذا النص قبل أول نشر.
+      "database_id": "0161adf0-9dd7-4e6d-b6f7-cff707f8eb21"
+    }
+  ],
+  "triggers": {
+    // كريم 06:00 UTC (= 08:00 القاهرة) — باقي الموظفين 06:15 UTC (= 08:15).
+    // المجاني يسمح بـ 5 Cron Triggers للحساب كله — المستخدَم هنا 2 فقط.
+    "crons": ["0 6 * * *", "15 6 * * *"]
+  }
+}
