@@ -1026,15 +1026,15 @@ $("btn-stop-voice").addEventListener("click", function(){
 
 /* ---------- نتائج الوكلاء من Cloudflare (D1) ---------- */
 // يقرأ من GET /api/results على الـ Worker بمفتاح التشغيل. المفتاح يُكتب مرة
-// في الحقل ويبقى في sessionStorage لهذه الجلسة فقط — لا يُحفظ في أي ملف.
+// في الحقل ويبقى في localStorage لهذه الجلسة فقط — لا يُحفظ في أي ملف.
 var WORKER_URL = "https://office-agents-trial.medhatzahran7.workers.dev";
 function loadAgentResults(){
   var keyEl = $("results-key");
   var statusEl = $("results-status");
   var bodyEl = $("results-body");
-  var key = (keyEl.value || "").trim() || sessionStorage.getItem("cf_agent_key") || "";
+  var key = (keyEl.value || "").trim() || localStorage.getItem("cf_agent_key") || "";
   if(!key){ statusEl.textContent = "اكتب مفتاح التشغيل أولاً."; return; }
-  sessionStorage.setItem("cf_agent_key", key);
+  localStorage.setItem("cf_agent_key", key);
   statusEl.textContent = "جاري تحميل النتائج من الـ Worker…";
   fetch(WORKER_URL + "/api/results?key=" + encodeURIComponent(key))
     .then(function(r){ return r.json().then(function(j){ return { status: r.status, body: j }; }); })
@@ -1060,7 +1060,7 @@ function loadAgentResults(){
     .catch(function(e){ statusEl.textContent = "تعذّر الوصول إلى الـ Worker: " + e.message; });
 }
 $("btn-results").addEventListener("click", loadAgentResults);
-(function(){ var saved = sessionStorage.getItem("cf_agent_key"); if(saved) $("results-key").value = saved; })();
+(function(){ var saved = localStorage.getItem("cf_agent_key"); if(saved) $("results-key").value = saved; })();
 
 /* ---------- بداية ---------- */
 renderMap();
