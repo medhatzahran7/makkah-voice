@@ -403,6 +403,23 @@ export default {
         return jsonResponse(502, { ok: false, error: "setup failed", detail: String(e).slice(0, 300) });
       }
     }
+    // GET /api/results — قراءة فقط لنتائج الوكلاء (تعرضها واجهة Pages).
+    // نفس حماية المفتاح: ?key=KARIM_TRIGGER_KEY — المفتاح لا يُحفظ في أي ملف،
+    // والواجهة تطلبه مرة وتحتفظ به في sessionStorage في متصفح مدحت فقط.
+    if (url.pathname === "/api/results") {
+      try {
+        const k = await env.DB.prepare(
+          "SELECT id, title, assigned_to, status, provider, result, error, completed_at FROM karim_queue ORDER BY id"
+        ).bind().all();
+        const a = await env.DB.prepare(
+          "SELECT id, title, assigned_to, status, provider, result, error, completed_at FROM agent_queue ORDER BY id"
+        ).bind().all();
+        const rows = (r) => (r && r.results ? r.results : []);
+        return jsonResponse(200, { ok: true, karim: rows(k), agents: rows(a) });
+      } catch (e) {
+        return jsonResponse(502, { ok: false, error: "results failed", detail: String(e).slice(0, 300) });
+      }
+    }
     const queueKey = url.pathname === "/api/karim-run" ? "karim" : url.pathname === "/api/agent-run" ? "agent" : null;
     if (!queueKey) return jsonResponse(404, { ok: false, error: "unknown route" });
     try {
