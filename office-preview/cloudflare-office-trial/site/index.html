@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مكتب الموظفين — مدحت زهران</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===== شريط المهام العلوي — منفصل عن شاشة الموظفين ===== -->
+<header id="taskbar">
+  <div class="tb-title">
+    <div class="owner">👑 مدحت زهران — مدير الإدارة والمسئول على النظام</div>
+    <div class="sub">مكتب الموظفين بالذكاء الاصطناعي · مكتب خاص مستقل (بدون Claude) · كل الاعتمادات باسمه</div>
+  </div>
+  <div class="tb-counters">
+    <span class="chip">مهام: <b id="count-tasks">5</b></span>
+    <span class="chip">اعتمادات: <b id="count-approvals">17</b></span>
+    <span class="chip">معيّنين: <b id="count-hired">13</b></span>
+    <span class="chip">مشاريع مفتوحة: <b id="count-projects">36</b></span>
+  </div>
+  <div class="tb-actions">
+    <button class="btn" id="btn-sync">مزامنة من Supabase 🔄</button>
+    <button class="btn ghost" id="btn-view">مشهد 3D 🏢</button>
+    <button class="btn ghost" id="btn-mute">كتم الصوت 🔇</button>
+    <button class="btn ghost" id="btn-stop">إيقاف ⏹</button>
+  </div>
+</header>
+
+<div id="statusbar">
+  <span id="sync-status">البيانات المدمجة جاهزة ✓ · موظفين: 13 · معيّنين: 13 · مهام: 5 — اضغط «مزامنة من Supabase» للتحديث الحي.</span>
+  <span id="voice-diag">التشخيص: الاستماع ar-EG · جاري فحص أصوات النطق العربية…</span>
+</div>
+
+<details id="voice-guide">
+  <summary>🔊 دليل الصوت العربي على Windows — اضغط هنا لو مفيش صوت عربي</summary>
+  <p>لو التشخيص قال «الأصوات العربية المتاحة: 0»، ثبّت صوت عربي كده:<br>
+  Settings ← Time &amp; language ← Language &amp; region ← أضف Arabic (Egypt) ← Speech / Text-to-speech ← ثبّت الصوت العربي ← أعد تشغيل Chrome ← اضغط «جرّب صوت الموظف» تاني.<br>
+  على الموبايل (أندرويد / آيفون) الأصوات العربية غالباً جاهزة من غير تثبيت.</p>
+</details>
+
+<div id="layout">
+  <!-- ===== شاشة الموظفين ===== -->
+  <main id="office">
+    <h2>🏢 شاشة الموظفين</h2>
+    <p class="hint">اسحب للتدوير في وضع 3D · عجلة الماوس للتقريب · اضغط على أي موظف لفتح محادثته في اللوحة الجانبية</p>
+    <div id="fallback-msg"></div>
+    <div id="scene-msg"></div>
+    <div id="scene3d"></div>
+    <div id="map2d"></div>
+    <p id="view-note" class="small"></p>
+
+    <details class="office-section" open>
+      <summary>📋 لوحة المكتب — المخطط التنظيمي وسلسلة التسليم وسجل المهام</summary>
+      <div class="body">
+        <b>المخطط التنظيمي:</b> مدحت زهران (المدير) ← كريم (مدير عام) ← ليلى / هشام / طارق / منى / سارة / سلمى / عمر / مريم / المستشار القانوني · نور ← ليلى · سامي ← هشام · يوسف ← منى
+        <br><b>سلسلة التسليم:</b>
+        <div class="chain" id="chain"></div>
+        <br><b>سجل المهام:</b>
+        <table class="tasks"><thead><tr><th>المهمة</th><th>الموظف</th><th>الحالة</th></tr></thead><tbody id="tasks-body"></tbody></table>
+        <p class="small">الحدود الصارمة: سامي ممنوع تماماً من أي وصول بنكي (تقارير فقط). منى لا تنفق ولا تطلق ولا توقف إعلاناً دون موافقة، ولا تغيّر الميزانية أكثر من 20% في خطوة، ولا توقف إعلاناً ناجحاً. لا نشر ولا توظيف ولا إغلاق مهمة إلا باعتماد مدحت زهران — مدير الإدارة والمسئول على النظام. هذه الحدود موجودة كـ triggers في Supabase نفسه، والتطبيق يعرضها ويحترمها فقط.</p>
+      </div>
+    </details>
+
+    <details class="office-section" id="results-section">
+      <summary>🤖 نتائج الوكلاء — آخر تشغيل على Cloudflare (من قاعدة D1)</summary>
+      <div class="body">
+        <p class="small">النتائج محفوظة في قاعدة بيانات D1 على Cloudflare، وعرضها يحتاج مفتاح التشغيل (نفس مفتاح KARIM_TRIGGER_KEY). المفتاح يُكتب هنا مرة واحدة ويبقى في هذه الجلسة فقط (sessionStorage — لا يُحفظ في أي ملف ولا يُرسل لأي مكان غير الـ Worker نفسه).</p>
+        <div id="results-auth">
+          <input id="results-key" type="password" placeholder="مفتاح التشغيل" aria-label="مفتاح التشغيل" autocomplete="off">
+          <button class="btn" id="btn-results">عرض النتائج 🔄</button>
+        </div>
+        <p class="small" id="results-status">لم تُعرض النتائج بعد.</p>
+        <div id="results-body"></div>
+      </div>
+    </details>
+  </main>
+
+  <!-- ===== لوحة محادثة الموظف ===== -->
+  <aside id="chat-panel" aria-label="محادثة الموظف">
+    <button class="btn ghost close" id="btn-close-chat">إغلاق ✕</button>
+    <div id="chat-head"></div>
+    <div class="limit-box" id="chat-limit"></div>
+    <div class="tools-box" id="chat-tools"></div>
+    <div id="chat-log"></div>
+    <div id="mic-denied">
+      ⚠️ <b>المتصفح منع الميكروفون.</b><br>
+      اسمح للميكروفون من إعدادات الموقع: اضغط علامة القفل جنب عنوان الصفحة ← Site settings ← Microphone ← Allow، وبعدها اعمل تحديث للصفحة. الصفحة نفسها لا تقدر تفك الحظر.<br>
+      لو الحظر جاي من إعدادات Windows: افتح Settings ← Privacy &amp; security ← Microphone وفعّل السماح لمتصفح Chrome.<br>
+      <button class="btn" id="btn-mic-retry">حاول الميكروفون تاني 🔁</button>
+    </div>
+    <div id="chat-input-row">
+      <input id="chat-input" placeholder="اكتب الأمر أو اضغط 🎙️ وتكلم بالعربي" aria-label="اكتب الأمر">
+      <button class="btn" id="btn-mic" title="تكلم بالعربي">🎙️</button>
+      <button class="btn" id="btn-send">إرسال</button>
+    </div>
+    <div class="chat-btns">
+      <button class="btn ghost" id="btn-test-voice">جرّب صوت الموظف 🔊</button>
+      <button class="btn ghost" id="btn-listen">استمع للرد 🔊</button>
+      <button class="btn ghost" id="btn-stop-voice">إيقاف ⏹</button>
+    </div>
+    <p class="small">الردود بالعربي المصري فقط. لا يُنطق أي رد بصوت إنجليزي. ذاكرة كل موظف تحمل مهامه ومسوداته من البيانات، وتتزامن من Supabase عند الضغط على زر المزامنة.</p>
+  </aside>
+</div>
+
+<!-- Cloudflare trial: config.js intentionally NOT copied (it held a real
+     Supabase anon key in the lab source). Empty OFFICE_CONFIG = the UI runs
+     on its embedded demo data (13 employees / 5 tasks / 17 approvals),
+     exactly like the live office without a key. Agent results live in D1,
+     not in this UI. -->
+<script>window.OFFICE_CONFIG = { SUPABASE_URL: "", SUPABASE_ANON_KEY: "" };</script>
+<script src="app.js"></script>
+</body>
+</html>
