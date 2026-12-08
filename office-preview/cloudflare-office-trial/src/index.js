@@ -121,7 +121,15 @@ function nowIso() {
 function jsonResponse(status, obj) {
   return new Response(JSON.stringify(obj, null, 2), {
     status,
-    headers: { "Content-Type": "application/json; charset=utf-8" },
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      // واجهة Pages على نطاق مختلف (pages.dev) تقرأ /api/results من هنا —
+      // بلا ترويسة CORS يحجب المتصفح قراءة الرد. الحماية بالمفتاح نفسه،
+      // لا كوكيز ولا جلسات، فـ "*" آمنة هنا.
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+    },
   });
 }
 
@@ -372,6 +380,10 @@ function isAuthorized(request, env) {
 export default {
   // GET /api/karim-run أو /api/agent-run (تشغيل يدوي — مهمة واحدة).
   async fetch(request, env, ctx) {
+    // فحص CORS التمهيدي من واجهة Pages — رد فوري بالترويسات، بلا مفتاح.
+    if (request.method === "OPTIONS") {
+      return jsonResponse(200, { ok: true });
+    }
     if (request.method !== "GET") {
       return jsonResponse(405, { ok: false, error: "GET only" });
     }
