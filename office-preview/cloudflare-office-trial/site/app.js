@@ -243,15 +243,37 @@ function sendChat(){
 
 /* ---------- الصوت العربي فقط ---------- */
 var recognition=null, arabicVoices=[];
+/* تصنيف الأصوات العربية حسب النوع من اسم الصوت — أصوات ويندوز/جوجل المعروفة.
+   صوت رجالي للموظفين الرجالة وصوت نسائي للموظفات، حسب حقل gender في البيانات. */
+var FEMALE_VOICE_MARKERS=["hoda","salma","laila","amina","mariam","fatima","noor","aisha","google","female"];
+var MALE_VOICE_MARKERS=["naayf","shakir","hamed","bassel","tarek","omar","majed","male"];
+function voiceGender(name){
+  var n=String(name||"").toLowerCase();
+  for(var i=0;i<FEMALE_VOICE_MARKERS.length;i++) if(n.indexOf(FEMALE_VOICE_MARKERS[i])>=0) return "female";
+  for(var j=0;j<MALE_VOICE_MARKERS.length;j++) if(n.indexOf(MALE_VOICE_MARKERS[j])>=0) return "male";
+  return null;
+}
+function pickVoiceFrom(voices, gender){
+  if(!voices.length) return null;
+  var match=voices.filter(function(v){ return voiceGender(v.name)===gender; });
+  var pool=match.length? match : voices;
+  var eg=pool.filter(function(v){ return v.lang && v.lang.toLowerCase().indexOf("ar-eg")===0; });
+  return (eg.length? eg : pool)[0];
+}
+
 var REC_LANGS=["ar-EG","ar-SA","ar"], recIdx=0;
 function updateVoiceDiag(){
   if(!("speechSynthesis" in window)){ $("voice-diag").textContent="التشخيص: النطق غير مدعوم في هذا المتصفح."; return; }
   arabicVoices=window.speechSynthesis.getVoices().filter(function(v){
     return v.lang && v.lang.toLowerCase().indexOf("ar")===0;
   });
+  var maleCount=arabicVoices.filter(function(v){ return voiceGender(v.name)==="male"; }).length;
+  var femaleCount=arabicVoices.filter(function(v){ return voiceGender(v.name)==="female"; }).length;
   $("voice-diag").textContent="التشخيص: الاستماع ar-EG · صوت النطق العربي: "
     + (arabicVoices.length? "موجود ("+arabicVoices.length+")" : "لا يوجد")
     + " · الأصوات العربية المتاحة: "+arabicVoices.length
+    + (arabicVoices.length? " · رجالي: "+maleCount+" · نسائي: "+femaleCount
+        + ((maleCount&&femaleCount)? "" : " (النوع الناقص يُميَّز بنبرة الصوت)") : "")
     + (arabicVoices.length? "" : " · لا يوجد صوت عربي في المتصفح، الردود هتبقى مكتوبة بس، ولن يتم النطق بأي صوت آخر.");
 }
 if("speechSynthesis" in window){
@@ -260,15 +282,21 @@ if("speechSynthesis" in window){
   setTimeout(updateVoiceDiag, 1200);
 } else { updateVoiceDiag(); }
 
-function speak(text){
+function speak(text, emp){
   if(muted) return;
   if(!("speechSynthesis" in window)) return;
   updateVoiceDiag();
   if(!arabicVoices.length) return; /* نرفض النطق الإنجليزي لنص عربي */
+  var e=emp||currentEmp;
+  var gender=(e && e.gender==="female")? "female" : "male";
+  var voice=pickVoiceFrom(arabicVoices, gender);
   window.speechSynthesis.cancel();
   var u=new SpeechSynthesisUtterance(text);
   u.lang="ar-EG";
-  u.voice=arabicVoices[0];
+  u.voice=voice;
+  /* لو المتصفح فيه صوت عربي واحد بس (أو صوت من النوع التاني)،
+     نميّز بنبرة الصوت: النسائي أعلى والرجالي أعمق. */
+  if(voiceGender(voice.name)!==gender) u.pitch=(gender==="female")? 1.2 : 0.8;
   window.speechSynthesis.speak(u);
 }
 
